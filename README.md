@@ -76,6 +76,86 @@ You are set. If **github/github-mcp-server** does not show as Running, run **MCP
 
 In this lab, you'll implement a simple **Task Manager CLI** - a command-line task management application.
 
+### Task Manager CLI
+
+A simple Python-based command-line task management application with JSON persistence.
+
+#### Requirements
+
+- Python 3.8 or higher
+- pip (Python package manager)
+
+#### Installation
+
+1. Install the package in development mode:
+   ```bash
+   pip install -e .
+   ```
+
+2. Install development dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+#### Usage
+
+The Task Manager CLI provides three simple commands:
+
+**Add a new task:**
+```bash
+task-manager add "Buy groceries"
+```
+
+**List all tasks:**
+```bash
+task-manager list
+```
+Output:
+```
+Tasks:
+  [ ] [1] Buy groceries
+  [✓] [2] Write documentation
+  [ ] [3] Run tests
+```
+
+**Complete a task:**
+```bash
+task-manager complete 1
+```
+
+#### Data Storage
+
+Tasks are stored in `~/.task-manager/tasks.json` as JSON data.
+
+#### Running Tests
+
+Run the full test suite:
+```bash
+pytest tests/ -v
+```
+
+Run tests with coverage:
+```bash
+pytest tests/ --cov=task_manager --cov-report=html
+```
+
+#### Project Structure
+
+```
+src/task_manager/
+├── __init__.py
+├── models.py           # Task data model
+├── task_repository.py  # JSON persistence layer
+├── task_service.py     # Business logic
+└── cli.py             # Command-line interface
+
+tests/
+├── test_models.py
+├── test_task_repository.py
+├── test_task_service.py
+└── test_cli.py
+```
+
 
 ## 🚀 Labs Navigation
 

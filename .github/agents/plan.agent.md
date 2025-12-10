@@ -6,6 +6,10 @@ handoffs:
     agent: tdd
     prompt: Now implement the plan outlined above using TDD principles.
     send: true
+- label: Store Plan
+    agent: agent
+    prompt: Store the finalized implementation plan in the project documentation.
+    send: true
 ---
 # Planning Agent
 
